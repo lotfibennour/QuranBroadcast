@@ -1,0 +1,34 @@
+{
+  "name": "quranbroadcast",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/check-node.cjs && vite",
+    "build": "node scripts/check-node.cjs && tsc -b && vite build",
+    "build:server": "node scripts/check-node.cjs && tsc -p tsconfig.server.json",
+    "build:all": "npm run build && npm run build:server",
+    "server": "node scripts/check-node.cjs && node --env-file-if-exists=.env.local server-dist/server/index.js",
+    "server:dev": "node scripts/check-node.cjs && node --env-file-if-exists=.env.local --experimental-strip-types --watch server/index.ts",
+    "rtmp-sink": "node scripts/check-node.cjs && node scripts/rtmp-sink.mjs",
+    "test:loop": "node scripts/check-node.cjs && node scripts/test-loop.mjs",
+    "test:probe": "node scripts/check-node.cjs && node scripts/test-probe.mjs",
+    "test:uploads": "node scripts/check-node.cjs && node scripts/test-uploads.mjs",
+    "test:playlist": "node scripts/check-node.cjs && node scripts/test-playlist.mjs",
+    "test:concat": "node scripts/check-node.cjs && node scripts/test-concat.mjs",
+    "test": "npm run test:loop && npm run test:probe && npm run test:uploads && npm run test:playlist && npm run test:concat"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "typescript": "~6.0.2",
+    "vite": "^7.0.0"
+  }
+}
