@@ -100,6 +100,33 @@ const set = await api('/api/playlist', {
 });
 check('playlist saves in order', JSON.stringify(set.body.playlist) === '["b.mp4","a.mp4"]');
 
+// --- the stream key ---------------------------------------------------------
+// The env var is set for this run, so it must win and stay unchangeable here.
+const envKey = await api('/api/state');
+check('reports the key comes from the environment', envKey.body.keySource === 'env');
+
+const junk = await api('/api/stream/key', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ key: 'rtmp://a.rtmp.youtube.com/live2/abcd-efgh' }),
+});
+check('a pasted URL is rejected as a key', junk.status === 400, JSON.stringify(junk.body));
+
+const keyed = await api('/api/stream/key', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ key: 'abcd-efgh-ijkl-mnop-qrst' }),
+});
+check('a well-formed key is accepted', keyed.status === 200, JSON.stringify(keyed.body));
+check('but the environment still wins', keyed.body.keySource === 'env');
+
+const stateAfterKey = await api('/api/state');
+check(
+  'the key itself is never returned',
+  !JSON.stringify(stateAfterKey.body).includes('abcd-efgh'),
+  JSON.stringify(stateAfterKey.body)
+);
+
 // --- streaming --------------------------------------------------------------
 const started = await api('/api/stream/start', { method: 'POST' });
 check('stream starts', started.status === 200, JSON.stringify(started.body));

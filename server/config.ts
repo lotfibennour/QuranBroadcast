@@ -16,16 +16,10 @@ export const config = {
   port: Number(process.env.PORT ?? 8080),
   token: process.env.CONTROL_TOKEN || null,
 
-  /** Whether a stream key is configured — safe to report to the UI. */
-  hasStreamKey(): boolean {
-    return Boolean(process.env.YOUTUBE_STREAM_KEY);
-  },
-
-  /** The full ingest URL. Never returned in an HTTP response. */
-  rtmpUrl(): string {
-    const key = process.env.YOUTUBE_STREAM_KEY;
-    if (!key) throw new Error('YOUTUBE_STREAM_KEY is not configured');
-    const base = process.env.RTMP_INGEST_URL ?? 'rtmp://a.rtmp.youtube.com/live2';
-    return `${base.replace(/\/$/, '')}/${key}`;
-  },
 };
+
+/*
+ * The stream key deliberately does not live here — see streamKey.ts. It can
+ * come from the environment or from disk, which makes reading it async, and a
+ * synchronous config object would invite callers to reach for a stale copy.
+ */

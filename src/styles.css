@@ -87,6 +87,22 @@ progress {
   font-size: 0.9rem;
 }
 
+.keyform {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 26rem;
+  margin-block: 0.75rem;
+}
+
+.keyform label {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.keyform button {
+  justify-self: start;
+}
+
 .login {
   display: grid;
   gap: 0.75rem;

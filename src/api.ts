@@ -23,11 +23,14 @@ export interface BroadcastStatus {
   playlist: string[];
 }
 
+/** Where the stream key comes from. Never the key itself. */
+export type KeySource = 'env' | 'stored' | 'none';
+
 export interface State {
   uploads: Upload[];
   playlist: string[];
   broadcast: BroadcastStatus;
-  hasStreamKey: boolean;
+  keySource: KeySource;
   freeBytes: number;
 }
 
@@ -62,6 +65,14 @@ export const startStream = () =>
 
 export const stopStream = () =>
   call<{ broadcast: BroadcastStatus }>('/api/stream/stop', { method: 'POST' });
+
+/** Write-only: the key is never read back, only replaced or cleared. */
+export const saveStreamKey = (key: string | null) =>
+  call<{ keySource: KeySource }>('/api/stream/key', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ key }),
+  });
 
 export const deleteUpload = (name: string) =>
   call<{ deleted: boolean }>(`/api/uploads/${encodeURIComponent(name)}`, { method: 'DELETE' });

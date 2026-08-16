@@ -10,6 +10,7 @@ import { handleStream } from './routes/stream.js';
 import { listUploads, freeBytes } from './uploads.js';
 import { loadPlaylist } from './playlist.js';
 import { broadcaster } from './broadcast.js';
+import { keySource } from './streamKey.js';
 
 const uiDir = resolve('dist');
 
@@ -53,7 +54,7 @@ const server = createServer((req, res) => {
           uploads: await listUploads(),
           playlist: await loadPlaylist(),
           broadcast: broadcaster.status(),
-          hasStreamKey: config.hasStreamKey(),
+          keySource: await keySource(),
           freeBytes: await freeBytes(),
         });
       }

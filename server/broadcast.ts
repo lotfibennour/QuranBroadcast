@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { config } from './config.js';
 import { loadPlaylist } from './playlist.js';
 import { writeConcatList } from './concat.js';
+import { rtmpUrl } from './streamKey.js';
 import { HttpError } from './http.js';
 
 /**
@@ -68,7 +68,13 @@ class Broadcaster {
     this.playlist = await loadPlaylist();
     // Throws a 400 naming the problem if the playlist is empty or incomplete.
     const listPath = await writeConcatList(this.playlist);
-    const url = config.rtmpUrl();
+
+    let url: string;
+    try {
+      url = await rtmpUrl();
+    } catch (err) {
+      throw new HttpError(400, (err as Error).message);
+    }
 
     this.wanted = true;
     this.restarts = 0;
