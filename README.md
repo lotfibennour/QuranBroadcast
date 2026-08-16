@@ -41,10 +41,23 @@ Then open http://localhost:8080.
 
     npm test
 
-Streaming itself is verified by hand against a local RTMP sink standing in for
-YouTube:
+That covers the units. The whole operator flow — chunked upload, playlist,
+start, recovery, stop — runs against a real server and a local RTMP sink
+standing in for YouTube:
 
-    npm run rtmp-sink
+    npm run rtmp-sink &
+    DATA_DIR=./data CONTROL_TOKEN=dev YOUTUBE_STREAM_KEY=test \
+      RTMP_INGEST_URL=rtmp://127.0.0.1:1935/live PORT=8099 npm run server &
+    npm run test:e2e
+
+Verified 2026-08-17: 19/19, including recovering from FFmpeg being killed
+mid-broadcast and leaving no orphaned process behind on stop.
+
+## Not yet verified
+
+The Docker image has never been built — Docker was unavailable on the machine
+this was developed on. `docker build -t quranbroadcast .` is the first thing to
+run on the VPS, before trusting the compose file.
 
 ## Layout
 

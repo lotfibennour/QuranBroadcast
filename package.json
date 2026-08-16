@@ -3,7 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node scripts/check-node.cjs && vite",
     "build": "node scripts/check-node.cjs && tsc -b && vite build",
@@ -17,7 +19,8 @@
     "test:uploads": "node scripts/check-node.cjs && node scripts/test-uploads.mjs",
     "test:playlist": "node scripts/check-node.cjs && node scripts/test-playlist.mjs",
     "test:concat": "node scripts/check-node.cjs && node scripts/test-concat.mjs",
-    "test": "npm run test:loop && npm run test:probe && npm run test:uploads && npm run test:playlist && npm run test:concat"
+    "test": "npm run test:loop && npm run test:probe && npm run test:uploads && npm run test:playlist && npm run test:concat",
+    "test:e2e": "node scripts/check-node.cjs && node scripts/test-e2e.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",

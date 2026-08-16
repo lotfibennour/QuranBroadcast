@@ -1,0 +1,54 @@
+#
+# QuranBroadcast — loops uploaded recordings to YouTube.
+#
+# Copy .env.example to .env and fill it in, then:
+#
+#   docker compose up -d
+#
+services:
+  quranbroadcast:
+    build: .
+    container_name: quranbroadcast
+    restart: unless-stopped
+
+    # 8090 on the host, so this can sit beside QuranStream's 8080.
+    #
+    # NOTE: plain HTTP, so the control token crosses the network in cleartext.
+    # Acceptable on a trusted network only. Behind a reverse proxy, change this
+    # to '127.0.0.1:8090:8080' so only the proxy can reach it.
+    ports:
+      - '8090:8080'
+
+    environment:
+      # Generate with: openssl rand -hex 32
+      CONTROL_TOKEN: ${CONTROL_TOKEN:?set CONTROL_TOKEN in .env}
+      YOUTUBE_STREAM_KEY: ${YOUTUBE_STREAM_KEY:?set YOUTUBE_STREAM_KEY in .env}
+      RTMP_INGEST_URL: ${RTMP_INGEST_URL:-rtmp://a.rtmp.youtube.com/live2}
+      DATA_DIR: /data
+
+    volumes:
+      # Uploaded recordings and the playlist. Without this, replacing the
+      # container discards every file that was uploaded.
+      - quranbroadcast-data:/data
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # Remuxing is cheap — this exists to stop a runaway from taking the host
+    # down, not because the workload needs a core.
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+
+volumes:
+  quranbroadcast-data:
