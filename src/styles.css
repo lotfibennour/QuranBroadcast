@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+.card {
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-block: 1rem;
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin-top: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+}
+
+dt {
+  opacity: 0.6;
+}
+
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.2rem;
+}
+
+li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-block: 0.35rem;
+}
+
+li span {
+  flex: 1;
+}
+
+small {
+  opacity: 0.6;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.adders button {
+  margin-right: 0.35rem;
+}
+
+progress {
+  width: 100%;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.warn {
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+
+.login {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 20rem;
+  margin: 15vh auto;
+}
